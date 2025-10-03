@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Identitas Diri</title>
+  <link rel="stylesheet" href="../asset/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <!-- Sidebar -->
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <img src="../asset/img/profile.jpg" alt="Foto Profil">
+        </div>
+        <h1>{{identitas.nama}}</h1>
+        <p class="title">{{identitas.title}}</p>
+        <div class="contact">
+          <a href="mailto:{{identitas.email}}">{{identitas.email}}</a>
+          <a href="tel:{{identitas.telepon}}">{{identitas.telepon}}</a>
+        </div>
+        <div class="meta">
+          {{#each identitas.lokasi}}
+            <span class="badge">{{this}}</span>
+          {{/each}}
+        </div>
+      </div>
+
+      <!-- Main -->
+      <div class="main">
+        <!-- Tentang Saya -->
+        <div class="section">
+          <h2>Tentang Saya</h2>
+          <p class="bio">{{identitas.bio}}</p>
+        </div>
+
+        <!-- Pendidikan -->
+        <div class="section">
+          <h2>Pendidikan</h2>
+          <div class="timeline">
+            {{#each identitas.pendidikan}}
+              <div class="item">
+                <strong>{{jenjang}}</strong><br>
+                <span class="date">
+                  {{#if sekolah}}{{sekolah}},{{/if}} {{tahun}}
+                </span>
+              </div>
+            {{/each}}
+          </div>
+        </div>
+
+        <!-- Keahlian -->
+        <div class="section">
+          <h2>Keahlian</h2>
+          <ul class="skills">
+            {{#each identitas.skills}}
+              <li>{{this}}</li>
+            {{/each}}
+          </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="section footer">
+          <!-- Tambahkan tombol CV/Portfolio kalau perlu -->
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
